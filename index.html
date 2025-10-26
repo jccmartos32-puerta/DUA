@@ -16,49 +16,104 @@
         font-family: 'Lexend', sans-serif;
       }
       @media print {
+        @page {
+          margin: 0.75in;
+        }
+
         body {
           -webkit-print-color-adjust: exact;
           print-color-adjust: exact;
         }
+
         .no-print {
           display: none !important;
         }
-        main, .printable-area {
-            margin: 0 !important;
-            padding: 1rem !important;
-            box-shadow: none !important;
-            border: none !important;
-            background-color: #fff !important;
+        
+        body, main, div, section, header, footer, article {
+          background: transparent !important;
+          color: #000 !important;
+          box-shadow: none !important;
+          text-shadow: none !important;
         }
-        .bg-white {
-            background-color: transparent !important;
-            box-shadow: none !important;
-            border: none !important;
+        
+        body {
+          font-size: 10pt !important;
+          font-family: 'Times New Roman', Times, serif;
         }
-        .p-4, .p-6, .p-8 {
-            padding: 0 !important;
+        h1, h2, h3, h4, h5, h6 {
+          font-family: 'Times New Roman', Times, serif;
+          page-break-after: avoid;
+          page-break-inside: avoid;
         }
-        .mb-8 {
-            margin-bottom: 2rem !important;
+
+        h1 { font-size: 24pt !important; margin-bottom: 0.5rem !important; }
+        h2 { font-size: 18pt !important; margin-top: 1.5rem !important; margin-bottom: 0.75rem !important; }
+        h3 { font-size: 14pt !important; margin-bottom: 0.5rem !important; }
+        h4 { font-size: 12pt !important; margin-bottom: 0.25rem !important; }
+        p, li, td, th { font-size: 10pt !important; line-height: 1.4 !important; }
+
+        .printable-area {
+          padding: 0 !important;
+          margin: 0 !important;
         }
-        .shadow-md {
-            box-shadow: none !important;
+        
+        .grid, .md\:grid-cols-3, .md\:col-span-1, .md\:col-span-2 {
+            display: block !important;
+            width: 100% !important;
         }
-        .rounded-lg {
-            border-radius: 0 !important;
+
+        .udl-section {
+          border: none !important;
+          padding: 0 !important;
+          margin-bottom: 1.5rem !important;
+          page-break-inside: avoid;
         }
-        h1, h2, h3 {
-            page-break-after: avoid;
+        
+        .udl-activity-card {
+           border: 1px solid #ccc !important;
+           border-radius: 0 !important;
+           padding: 1rem !important;
+           margin-bottom: 1.5rem !important;
+           page-break-inside: avoid;
         }
-        table, .grid, .section-content {
-            page-break-inside: avoid;
+
+        .udl-principle-card {
+          margin-bottom: 1rem;
         }
-        a {
+
+        .udl-principle-card ul span {
             color: #000 !important;
-            text-decoration: none !important;
         }
-        a[href]:after {
-            content: " (" attr(href) ")";
+        
+        .udl-rubric-table {
+          width: 100%;
+          border-collapse: collapse;
+          page-break-inside: avoid;
+        }
+        
+        .udl-rubric-table thead {
+          display: table-header-group;
+        }
+        
+        .udl-rubric-table th, .udl-rubric-table td {
+          border: 1px solid #000 !important;
+          padding: 0.5rem !important;
+          text-align: left;
+        }
+
+        a {
+          color: #000 !important;
+          text-decoration: underline !important;
+        }
+        
+        a[href^="http"]:after, a[href^="https"]:after {
+          content: " (" attr(href) ")";
+          font-size: 9pt;
+          word-break: break-all;
+        }
+        
+        a[href^="#"]:after, a[href^="javascript:"]:after {
+            content: "" !important;
         }
       }
     </style>
@@ -72,6 +127,8 @@
   }
 }
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body class="bg-gray-50">
     <div id="root"></div>
